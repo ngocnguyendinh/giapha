@@ -20,10 +20,15 @@
             font-family: 'Merriweather', serif;
             background-color: #f5f0e6; /* Màu giấy cũ */
             color: var(--ink-color);
+            /* Background texture for historical feel */
             background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c5a9' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
         h1, h2, h3, .epic-title {
             font-family: 'Playfair Display', serif;
+        }
+        /* Hiệu ứng bóng chữ cho tiêu đề Hero */
+        .text-shadow-lg {
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7), 0 0 10px var(--gold-accent);
         }
 
         /* --- CSS cho Cây Gia Phả (Tree Diagram) --- */
@@ -113,7 +118,7 @@
         }
         .tree-card:hover .spouse { color: #e5e5e5; border-top-color: #a34a4a; }
 
-        /* --- Timeline Sử thi --- */
+        /* --- Timeline Sử thi (Enhanced) --- */
         .timeline-line {
             position: absolute;
             left: 50%;
@@ -140,13 +145,47 @@
             width: 20px;
             height: 20px;
             background: var(--red-seal);
-            border: 3px solid #fff;
+            border: 5px solid var(--paper-bg); /* Thicker border */
             border-radius: 50%;
             z-index: 10;
+            box-shadow: 0 0 0 3px var(--gold-accent); /* Gold ring effect */
         }
         /* Chỉnh dot cho bên trái/phải */
         .timeline-item:nth-child(odd) .timeline-dot { right: -60px; } 
         .timeline-item:nth-child(even) .timeline-dot { left: -60px; }
+
+        /* Card enhancement for epic feel */
+        .timeline-card-content {
+            padding: 24px;
+            border-left: 4px solid var(--red-seal); /* Dấu ấn đỏ đậm */
+            background: linear-gradient(145deg, #fffefb, #fdfbf7); /* Hiệu ứng giấy cũ nhẹ */
+            border-radius: 8px;
+            box-shadow: 8px 8px 0px -2px rgba(180, 138, 72, 0.4); /* Đổ bóng nổi bật */
+            transition: all 0.3s;
+        }
+        .timeline-card-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 10px 10px 0px -2px rgba(138, 28, 28, 0.5); /* Đổi màu bóng khi hover */
+        }
+
+        /* Timeline Item Content Titles */
+        .timeline-card-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; /* Lớn hơn */
+            color: var(--red-seal); /* Màu đỏ dấu ấn */
+        }
+        
+        /* Bullet Point Styling (Custom Spacing) */
+        .timeline-details ul {
+            list-style: disc;
+            padding-left: 25px; /* Thụt lề cho danh sách */
+            margin-top: 10px;
+            color: #4a4a4a; /* Màu cho gạch đầu dòng */
+        }
+        .timeline-details ul li {
+            margin-bottom: 8px; /* Khoảng cách giữa các mục */
+            line-height: 1.6; /* Chiều cao dòng để dễ đọc */
+        }
 
         /* Mobile Responsive cho Timeline & Tree */
         @media (max-width: 768px) {
@@ -171,12 +210,18 @@
             .tree ul {
                 min-width: 1000px; /* Tăng chiều rộng để cây không bị co lại quá mức */
             }
+            .hero-section h1 {
+                font-size: 3.5rem;
+            }
+            .hero-section h2 {
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header: Phong cách hoành phi câu đối -->
+    <!-- Header: Phong cách hoành phi câu đối (Giữ lại navigation) -->
     <header class="bg-[#2c1810] text-[#e0c097] border-b-4 border-[#b48a48] shadow-2xl sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center">
@@ -195,10 +240,29 @@
         </div>
     </header>
 
+    <!-- SECTION 0: HERO MỚI - LỚN VÀ SỬ THI -->
+    <!-- Placeholder Image URL for Ancient Scroll Background -->
+    <section class="hero-section min-h-[80vh] flex items-center justify-center text-white relative overflow-hidden bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/402c1f/b48a48?text=Ancient+Scroll+Background');">
+        <!-- Overlay mờ để làm nổi bật chữ -->
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="z-10 text-center p-8 max-w-4xl mx-auto border-4 border-[#b48a48] rounded-xl bg-black/30 shadow-2xl">
+            <p class="text-xl italic text-[#b48a48] mb-4 font-serif">Kính nhớ Tổ Tiên, Trọng thị Hậu Thế</p>
+            <h1 class="text-5xl md:text-7xl font-extrabold epic-title text-shadow-lg leading-tight tracking-wider uppercase text-[#fff]">
+                NGUYỄN ĐÌNH TỘC
+            </h1>
+            <h2 class="text-3xl font-light mt-4 mb-8 text-[#e0c097]">
+                Biên Niên Sử Gia Phả Chi Cụ Nguyễn Đình Thư
+            </h2>
+            <a href="#tree-anchor" class="px-8 py-3 bg-[#b48a48] text-[#2c1810] font-bold uppercase rounded-full shadow-lg hover:bg-[#8a1c1c] hover:text-white transition-all duration-300 transform hover:scale-105">
+                Khám Phá Cội Nguồn
+            </a>
+        </div>
+    </section>
+
     <main class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-10 overflow-hidden">
         
         <!-- SECTION 1: CÂY GIA PHẢ (Tree Chart) -->
-        <section class="mb-20">
+        <section class="mb-20 pt-10" id="tree-anchor">
             <div class="text-center mb-10">
                 <h2 class="text-3xl font-bold text-[#8a1c1c] uppercase mb-2">Cội Nguồn Huyết Thống</h2>
                 <div class="h-1 w-24 bg-[#b48a48] mx-auto"></div>
@@ -258,8 +322,7 @@
     </div>
 
     <script>
-        // --- DỮ LIỆU GIA PHẢ CẤU TRÚC CÂY CHÍNH XÁC ---
-        // Cấu trúc dựa trên hình ảnh sơ đồ và file Word chi tiết.
+        // --- DỮ LIỆU GIA PHẢ CẤU TRÚC CÂY CHÍNH XÁC (Đã khôi phục bullet points) ---
         const treeData = [
             {
                 id: "root",
@@ -268,7 +331,14 @@
                 role: "Thủy Tổ Chi (Đời 10)",
                 gen: 10,
                 dob: "31/12/1931 - 29/05/2025",
-                details: "Sinh tại Hương Sơn, Hà Tĩnh. Tham gia cách mạng từ 1946. Nguyên Giám đốc Nhà máy Chế tạo thiết bị lương thực. Người đặt nền móng cho dòng họ tại Hà Nội.",
+                details: `
+                    <ul class="list-disc">
+                        <li>Sinh tại Hương Sơn, Hà Tĩnh.</li>
+                        <li>Tham gia cách mạng từ năm 1946.</li>
+                        <li>Nguyên Giám đốc Nhà máy Chế tạo thiết bị lương thực.</li>
+                        <li>Là người đặt nền móng và gây dựng sự nghiệp của Chi họ Nguyễn Đình tại Hà Nội.</li>
+                    </ul>
+                `,
                 children: [
                     // NHÁNH 1: TRƯỞNG NAM - NGUYỄN ĐÌNH NGỌC
                     {
@@ -278,7 +348,14 @@
                         role: "Trưởng Nam (Đời 11)",
                         gen: 11,
                         dob: "04/01/1961",
-                        details: "Đại tá Công an, Thạc sĩ Luật sư. Nguyên cán bộ PC15 Công an Hà Nội. Người tham gia phá nhiều đại án kinh tế lớn (Vụ Huyền Như, Ngô Thanh Lam...). Hiện là Luật sư nổi tiếng.",
+                        details: `
+                            <ul class="list-disc">
+                                <li>Đại tá Công an, Thạc sĩ Luật sư.</li>
+                                <li>Nguyên cán bộ PC15 Công an Hà Nội.</li>
+                                <li>Tham gia phá nhiều đại án kinh tế lớn (Vụ Huyền Như, Ngô Thanh Lam...).</li>
+                                <li>Hiện là Luật sư, là người đã nuôi dưỡng nhiều nhân tài thành công.</li>
+                            </ul>
+                        `,
                         children: [
                             {
                                 id: "khanh",
@@ -286,7 +363,7 @@
                                 role: "Cháu Gái (Đời 12)",
                                 gen: 12,
                                 dob: "18/09/1989",
-                                details: "Cháu nội đầu tiên. Từng làm việc tại GP Bank."
+                                details: `<ul class="list-disc"><li>Cháu nội đầu tiên. Từng làm việc tại GP Bank.</li></ul>`
                             },
                             {
                                 id: "minh",
@@ -294,7 +371,7 @@
                                 role: "Cháu Trai (Đời 12)",
                                 gen: 12,
                                 dob: "15/03/2000",
-                                details: "Cháu đích tôn. Sinh năm Canh Thìn. Tốt nghiệp loại Giỏi ĐH Kinh tế Quốc dân. Làm việc tại VPS."
+                                details: `<ul class="list-disc"><li>Cháu đích tôn. Sinh năm Canh Thìn. Tốt nghiệp loại Giỏi ĐH Kinh tế Quốc dân. Làm việc tại VPS.</li></ul>`
                             }
                         ]
                     },
@@ -306,7 +383,7 @@
                         role: "Trưởng Nữ (Đời 11)",
                         gen: 11,
                         dob: "21/06/1965",
-                        details: "Sinh ra thời chiến tranh phá hoại. Học giỏi, tính cách tinh tế, nhạy bén.",
+                        details: `<ul class="list-disc"><li>Sinh ra thời chiến tranh phá hoại. Học giỏi, tính cách tinh tế, nhạy bén.</li></ul>`,
                         children: [
                             {
                                 id: "quan",
@@ -314,7 +391,7 @@
                                 role: "Cháu Trai (Đời 12)",
                                 gen: 12,
                                 dob: "1991",
-                                details: "Sinh tại Hà Nội nhưng mẹ mang thai tại Australia. Hiền lành, tận tâm, trách nhiệm."
+                                details: `<ul class="list-disc"><li>Sinh tại Hà Nội nhưng mẹ mang thai tại Australia. Hiền lành, tận tâm, trách nhiệm.</li></ul>`
                             },
                             {
                                 id: "dung",
@@ -322,7 +399,15 @@
                                 role: "Cháu Trai (Đời 12)",
                                 gen: 12,
                                 dob: "2000",
-                                details: "Sinh năm Canh Thìn. Thông minh, sáng tạo, giỏi Guitar. Sinh viên xuất sắc."
+                                // Chi tiết mới được cấu trúc lại thành bullet points
+                                details: `
+                                    <ul class="list-disc">
+                                        <li>Sinh năm Canh Thìn (2000).</li>
+                                        <li>Thông minh, sáng tạo, lạc quan, vui vẻ, có tính độc lập, tham vọng và kiên định.</li>
+                                        <li>Có năng khiếu về nghệ thuật, đặc biệt là chơi guitar rất hay.</li>
+                                        <li>Điểm hạn chế: Đôi khi có xu hướng bảo thủ, nóng nảy, hiếu thắng, thích cạnh tranh và hành động hấp tấp.</li>
+                                    </ul>
+                                `
                             }
                         ]
                     },
@@ -334,7 +419,14 @@
                         role: "Út Nam (Đời 11)",
                         gen: 11,
                         dob: "24/10/1969",
-                        details: "Sinh tại Nhà hộ sinh 'Cây đa nhà bò'. Vượt qua bệnh hen suyễn thời thơ ấu. Sang Đức năm 1987, hiện định cư tại Nuremberg. Làm việc tại Siemens.",
+                        details: `
+                            <ul class="list-disc">
+                                <li>Sinh tại Nhà hộ sinh 'Cây đa nhà bò'.</li>
+                                <li>Vượt qua bệnh hen suyễn thời thơ ấu.</li>
+                                <li>Sang Đức năm 1987, hiện định cư tại Nuremberg.</li>
+                                <li>Làm việc tại Siemens.</li>
+                            </ul>
+                        `,
                         children: [
                             {
                                 id: "vi",
@@ -343,7 +435,7 @@
                                 role: "Cháu Gái (Đời 12)",
                                 gen: 12,
                                 dob: "2002",
-                                details: "Sinh tại Đức. Làm việc tại Siemens Erlangen."
+                                details: `<ul class="list-disc"><li>Sinh tại Đức. Làm việc tại Siemens Erlangen.</li></ul>`
                             },
                             {
                                 id: "bao",
@@ -352,7 +444,7 @@
                                 role: "Cháu Trai (Đời 12)",
                                 gen: 12,
                                 dob: "2006",
-                                details: "Sinh tại Đức. Người thứ 2 mang họ Nguyễn Đình tại nhánh này."
+                                details: `<ul class="list-disc"><li>Sinh tại Đức. Người thứ 2 mang họ Nguyễn Đình tại nhánh này.</li></ul>`
                             }
                         ]
                     }
@@ -370,7 +462,7 @@
                         <span class="font-bold block text-sm sm:text-base">${member.name}</span>
                         ${member.germanName ? `<span class="text-xs block">(${member.germanName})</span>` : ''}
                         ${member.spouse ? `<span class="spouse">Vợ/Chồng: ${member.spouse}</span>` : ''}
-                     </a>`;
+                       </a>`;
 
             // Nếu có con, tạo nhánh con (ul)
             if (member.children && member.children.length > 0) {
@@ -419,19 +511,21 @@
             
             flatList.forEach((member, index) => {
                 const item = document.createElement('div');
-                item.className = 'timeline-item mb-8 w-1/2 relative flex flex-col';
-                item.id = `detail-${member.id}`; // Anchor link
+                item.className = 'timeline-item mb-8 w-full relative flex flex-col'; // Tăng chiều rộng lên full cho mobile
+
+                // Anchor link
+                item.id = `detail-${member.id}`; 
 
                 // Xử lý hiển thị ngày sinh/mất
                 let dateDisplay = member.dob;
 
                 const content = `
                     <div class="timeline-dot"></div>
-                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#8a1c1c] hover:shadow-xl transition-shadow duration-300 relative">
+                    <div class="timeline-card-content relative">
                         <div class="absolute top-0 right-0 bg-[#f5f0e6] px-2 py-1 text-xs font-bold text-[#b48a48] rounded-bl-lg">
                             ${member.role || `Thế hệ thứ ${member.gen}`}
                         </div>
-                        <h3 class="text-xl font-bold text-[#8a1c1c] mb-1">${member.name}</h3>
+                        <h3 class="mb-1">${member.name}</h3>
                         ${member.spouse ? `<p class="text-sm text-gray-500 italic mb-2">Vợ/Chồng: ${member.spouse}</p>` : ''}
                         
                         <div class="flex flex-wrap items-center text-sm text-gray-600 mb-4 border-b border-gray-100 pb-2 gap-y-2">
@@ -439,9 +533,10 @@
                             ${member.germanName ? `<span class="mr-4">🌍 Tên Đức: ${member.germanName}</span>` : ''}
                         </div>
 
-                        <p class="text-gray-700 leading-relaxed font-light text-sm sm:text-base">
+                        <!-- Sử dụng class timeline-details để áp dụng CSS bullet point -->
+                        <div class="timeline-details text-gray-700 leading-relaxed font-light text-sm sm:text-base">
                             ${member.details}
-                        </p>
+                        </div>
                     </div>
                 `;
                 
@@ -454,17 +549,28 @@
         function scrollToDetail(id) {
             const el = document.getElementById(`detail-${id}`);
             if(el) {
+                // Scroll the main content area
                 el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
                 // Highlight effect
-                const card = el.querySelector('.bg-white');
-                const originalBg = card.style.backgroundColor;
-                card.style.backgroundColor = '#fff8e1';
+                const card = el.querySelector('.timeline-card-content');
+                
+                // Save original styles (or use temporary class if performance is critical)
+                const originalBg = card.style.background;
+                const originalShadow = card.style.boxShadow;
+                const originalTransform = card.style.transform;
+                
+                // Apply temporary highlight
+                card.style.background = 'radial-gradient(circle, #fff0c7 0%, #fdfbf7 100%)';
                 card.style.transform = 'scale(1.02)';
+                card.style.boxShadow = '0 0 25px rgba(180, 138, 72, 0.9)'; // Enhanced highlight shadow
                 card.style.transition = 'all 0.5s';
                 
+                // Revert after 2 seconds
                 setTimeout(() => {
-                    card.style.backgroundColor = originalBg;
-                    card.style.transform = 'scale(1)';
+                    card.style.background = originalBg;
+                    card.style.transform = originalTransform;
+                    card.style.boxShadow = originalShadow;
                 }, 2000);
             }
         }
