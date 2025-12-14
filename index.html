@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gia Phả Họ Nguyễn Đình - Sử Thi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts: Merriweather (Sử thi/Trang trọng) & Playfair Display (Tiêu đề) -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- Cấu hình chung --- */
+        :root {
+            --paper-bg: #fdfbf7;
+            --ink-color: #2c1810;
+            --gold-accent: #b48a48;
+            --red-seal: #8a1c1c;
+        }
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: #f5f0e6; /* Màu giấy cũ */
+            color: var(--ink-color);
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c5a9' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        h1, h2, h3, .epic-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- CSS cho Cây Gia Phả (Tree Diagram) --- */
+        .tree ul {
+            padding-top: 20px; position: relative;
+            transition: all 0.5s;
+            display: flex;
+            justify-content: center;
+        }
+        .tree li {
+            float: left; text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+            transition: all 0.5s;
+        }
+        /* Vẽ đường nối */
+        .tree li::before, .tree li::after {
+            content: ''; position: absolute; top: 0; right: 50%;
+            border-top: 2px solid var(--gold-accent);
+            width: 50%; height: 20px;
+        }
+        .tree li::after {
+            right: auto; left: 50%;
+            border-left: 2px solid var(--gold-accent);
+        }
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+        .tree li:only-child { padding-top: 0; }
+        .tree li:first-child::before, .tree li:last-child::after {
+            border: 0 none;
+        }
+        .tree li:last-child::before {
+            border-right: 2px solid var(--gold-accent);
+            border-radius: 0 5px 0 0;
+        }
+        .tree li:first-child::after {
+            border-radius: 5px 0 0 0;
+        }
+        .tree ul ul::before {
+            content: ''; position: absolute; top: 0; left: 50%;
+            border-left: 2px solid var(--gold-accent);
+            width: 0; height: 20px;
+        }
+        /* Thẻ thành viên trong cây */
+        .tree-card {
+            border: 2px solid var(--gold-accent);
+            padding: 10px 15px;
+            text-decoration: none;
+            color: var(--ink-color);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            display: inline-block;
+            background: #fffefb;
+            border-radius: 5px;
+            transition: all 0.3s;
+            box-shadow: 3px 3px 0px rgba(180, 138, 72, 0.2);
+            min-width: 140px;
+            position: relative;
+            z-index: 10;
+        }
+        .tree-card:hover {
+            background: var(--red-seal);
+            color: #fff;
+            border-color: var(--red-seal);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .tree-card .role {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #8a1c1c;
+            font-weight: bold;
+            margin-bottom: 2px;
+            display: block;
+        }
+        .tree-card:hover .role { color: #ffccbc; }
+        .tree-card .spouse {
+            font-size: 11px;
+            color: #666;
+            font-style: italic;
+            display: block;
+            margin-top: 4px;
+            border-top: 1px solid #eee;
+            padding-top: 2px;
+        }
+        .tree-card:hover .spouse { color: #e5e5e5; border-top-color: #a34a4a; }
+
+        /* --- Timeline Sử thi --- */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gold-accent);
+            transform: translateX(-50%);
+        }
+        .timeline-item:nth-child(odd) {
+            text-align: right;
+            padding-right: 50px;
+            align-self: flex-start;
+        }
+        .timeline-item:nth-child(even) {
+            text-align: left;
+            padding-left: 50px;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        .timeline-dot {
+            position: absolute;
+            top: 24px;
+            width: 20px;
+            height: 20px;
+            background: var(--red-seal);
+            border: 3px solid #fff;
+            border-radius: 50%;
+            z-index: 10;
+        }
+        /* Chỉnh dot cho bên trái/phải */
+        .timeline-item:nth-child(odd) .timeline-dot { right: -60px; } 
+        .timeline-item:nth-child(even) .timeline-dot { left: -60px; }
+
+        /* Mobile Responsive cho Timeline & Tree */
+        @media (max-width: 768px) {
+            .timeline-line { left: 20px; }
+            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) {
+                text-align: left;
+                padding-left: 50px;
+                padding-right: 0;
+                width: 100%;
+                margin-left: 0;
+            }
+            .timeline-item:nth-child(odd) .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+                left: 11px;
+                right: auto;
+            }
+            
+            /* Tree scroll */
+            .tree {
+                overflow-x: auto;
+                padding-bottom: 20px;
+            }
+            .tree ul {
+                min-width: 1000px; /* Tăng chiều rộng để cây không bị co lại quá mức */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header: Phong cách hoành phi câu đối -->
+    <header class="bg-[#2c1810] text-[#e0c097] border-b-4 border-[#b48a48] shadow-2xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="border-2 border-[#b48a48] p-1 mr-3 rounded-full">
+                    <div class="w-10 h-10 bg-[#8a1c1c] rounded-full flex items-center justify-center text-xl font-bold">N</div>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold uppercase tracking-widest">Nguyễn Đình Tộc</h1>
+                    <p class="text-xs italic text-[#b48a48] opacity-80">Chi cụ Nguyễn Đình Thư - Hà Nội</p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('intro-modal').classList.remove('hidden')" 
+                    class="border border-[#b48a48] hover:bg-[#8a1c1c] text-[#e0c097] px-4 py-2 rounded font-serif text-sm transition-colors">
+                Xem Phả Ký
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-10 overflow-hidden">
+        
+        <!-- SECTION 1: CÂY GIA PHẢ (Tree Chart) -->
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-[#8a1c1c] uppercase mb-2">Cội Nguồn Huyết Thống</h2>
+                <div class="h-1 w-24 bg-[#b48a48] mx-auto"></div>
+                <p class="mt-4 text-gray-600 italic">"Cây có gốc mới nở cành xanh ngọn"</p>
+            </div>
+
+            <div class="tree flex justify-center bg-white/50 p-8 rounded-xl shadow-inner border border-[#d4c5a9]">
+                <!-- Cấu trúc cây sẽ được render tại đây -->
+                <ul id="family-tree-root">
+                    <!-- Javascript sẽ chèn nội dung vào đây -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DÒNG THỜI GIAN & CHI TIẾT (Timeline) -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-[#8a1c1c] uppercase mb-2">Biên Niên Sử Dòng Tộc</h2>
+                <div class="h-1 w-24 bg-[#b48a48] mx-auto"></div>
+                <p class="mt-4 text-gray-600 italic">Dòng chảy thời gian từ quá khứ đến hiện tại</p>
+            </div>
+
+            <div class="relative w-full max-w-4xl mx-auto" id="timeline-container">
+                <div class="timeline-line"></div>
+                <!-- Timeline items will be injected here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#2c1810] text-[#b48a48] py-8 mt-12 border-t-4 border-[#b48a48]">
+        <div class="text-center">
+            <p class="font-serif italic text-lg mb-2">"Con người có tổ có tông"</p>
+            <p class="text-sm opacity-70">&copy; 2025 Gia Phả Chi họ Nguyễn Đình.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL: Phả Ký -->
+    <div id="intro-modal" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+        <div class="bg-[#f5f0e6] w-full max-w-3xl rounded-lg shadow-2xl border-4 border-[#b48a48] p-8 relative overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Họa tiết góc -->
+            <div class="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-[#8a1c1c]"></div>
+            <div class="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-[#8a1c1c]"></div>
+            <div class="absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-[#8a1c1c]"></div>
+            <div class="absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-[#8a1c1c]"></div>
+
+            <h3 class="text-3xl font-bold text-[#8a1c1c] text-center mb-6 border-b border-[#b48a48] pb-4">Lời Nói Đầu</h3>
+            <div class="prose prose-stone max-h-[60vh] overflow-y-auto text-justify pr-2">
+                <p>Con người có tổ có tông, như cây có cội, như sông có nguồn...</p>
+                <p>Họ NGUYỄN ĐÌNH, vốn phát tích từ vùng quê giàu truyền thống hiếu học và cách mạng ở Làng Tứ, Xã Phúc Dương, Tổng Yên Ấp, Tỉnh Hà Tĩnh...</p>
+                <p>Đời này tiếp đời khác, các cụ xưa, đều theo Nho học, mở lớp dạy chữ Thánh hiền và bốc thuốc, xem mạch cứu người...</p>
+                <p>Cụ Nguyễn Đình Thư là người đầu tiên trong Họ NGUYỄN ĐÌNH ra Hà Nội công tác, định cư, gây dựng sự nghiệp và hình thành thế hệ con cháu tiếp nối...</p>
+            </div>
+            <button onclick="document.getElementById('intro-modal').classList.add('hidden')" class="mt-6 w-full bg-[#8a1c1c] text-white py-2 rounded hover:bg-[#6d1616] transition">Đóng lại</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DỮ LIỆU GIA PHẢ CẤU TRÚC CÂY CHÍNH XÁC ---
+        // Cấu trúc dựa trên hình ảnh sơ đồ và file Word chi tiết.
+        const treeData = [
+            {
+                id: "root",
+                name: "Cụ Nguyễn Đình Thư",
+                spouse: "Cụ Nguyễn Thị Tuyết",
+                role: "Thủy Tổ Chi (Đời 10)",
+                gen: 10,
+                dob: "31/12/1931 - 29/05/2025",
+                details: "Sinh tại Hương Sơn, Hà Tĩnh. Tham gia cách mạng từ 1946. Nguyên Giám đốc Nhà máy Chế tạo thiết bị lương thực. Người đặt nền móng cho dòng họ tại Hà Nội.",
+                children: [
+                    // NHÁNH 1: TRƯỞNG NAM - NGUYỄN ĐÌNH NGỌC
+                    {
+                        id: "ngoc",
+                        name: "Ông Nguyễn Đình Ngọc",
+                        spouse: "Bà Nguyễn Thị Hiền",
+                        role: "Trưởng Nam (Đời 11)",
+                        gen: 11,
+                        dob: "04/01/1961",
+                        details: "Đại tá Công an, Thạc sĩ Luật sư. Nguyên cán bộ PC15 Công an Hà Nội. Người tham gia phá nhiều đại án kinh tế lớn (Vụ Huyền Như, Ngô Thanh Lam...). Hiện là Luật sư nổi tiếng.",
+                        children: [
+                            {
+                                id: "khanh",
+                                name: "Nguyễn Mai Khanh",
+                                role: "Cháu Gái (Đời 12)",
+                                gen: 12,
+                                dob: "18/09/1989",
+                                details: "Cháu nội đầu tiên. Từng làm việc tại GP Bank."
+                            },
+                            {
+                                id: "minh",
+                                name: "Nguyễn Đức Minh",
+                                role: "Cháu Trai (Đời 12)",
+                                gen: 12,
+                                dob: "15/03/2000",
+                                details: "Cháu đích tôn. Sinh năm Canh Thìn. Tốt nghiệp loại Giỏi ĐH Kinh tế Quốc dân. Làm việc tại VPS."
+                            }
+                        ]
+                    },
+                    // NHÁNH 2: TRƯỞNG NỮ - NGUYỄN PHƯƠNG LAN
+                    {
+                        id: "lan",
+                        name: "Bà Nguyễn Phương Lan",
+                        spouse: "Ông Lê Anh Tuấn",
+                        role: "Trưởng Nữ (Đời 11)",
+                        gen: 11,
+                        dob: "21/06/1965",
+                        details: "Sinh ra thời chiến tranh phá hoại. Học giỏi, tính cách tinh tế, nhạy bén.",
+                        children: [
+                            {
+                                id: "quan",
+                                name: "Lê Anh Quân",
+                                role: "Cháu Trai (Đời 12)",
+                                gen: 12,
+                                dob: "1991",
+                                details: "Sinh tại Hà Nội nhưng mẹ mang thai tại Australia. Hiền lành, tận tâm, trách nhiệm."
+                            },
+                            {
+                                id: "dung",
+                                name: "Lê Anh Dũng",
+                                role: "Cháu Trai (Đời 12)",
+                                gen: 12,
+                                dob: "2000",
+                                details: "Sinh năm Canh Thìn. Thông minh, sáng tạo, giỏi Guitar. Sinh viên xuất sắc."
+                            }
+                        ]
+                    },
+                    // NHÁNH 3: ÚT NAM - NGUYỄN THANH SƠN
+                    {
+                        id: "son",
+                        name: "Ông Nguyễn Thanh Sơn",
+                        spouse: "Bà Trần Thu Huyền",
+                        role: "Út Nam (Đời 11)",
+                        gen: 11,
+                        dob: "24/10/1969",
+                        details: "Sinh tại Nhà hộ sinh 'Cây đa nhà bò'. Vượt qua bệnh hen suyễn thời thơ ấu. Sang Đức năm 1987, hiện định cư tại Nuremberg. Làm việc tại Siemens.",
+                        children: [
+                            {
+                                id: "vi",
+                                name: "Nguyễn Tường Vi",
+                                germanName: "Luis",
+                                role: "Cháu Gái (Đời 12)",
+                                gen: 12,
+                                dob: "2002",
+                                details: "Sinh tại Đức. Làm việc tại Siemens Erlangen."
+                            },
+                            {
+                                id: "bao",
+                                name: "N.Đ Quốc Bảo",
+                                germanName: "Frank",
+                                role: "Cháu Trai (Đời 12)",
+                                gen: 12,
+                                dob: "2006",
+                                details: "Sinh tại Đức. Người thứ 2 mang họ Nguyễn Đình tại nhánh này."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // --- HÀM RENDER CÂY GIA PHẢ (Đệ quy) ---
+        function renderTree(member) {
+            let html = `<li>`;
+            
+            // Thẻ thành viên
+            html += `<a href="#detail-${member.id}" class="tree-card" onclick="scrollToDetail('${member.id}')">
+                        ${member.role ? `<span class="role">${member.role}</span>` : ''}
+                        <span class="font-bold block text-sm sm:text-base">${member.name}</span>
+                        ${member.germanName ? `<span class="text-xs block">(${member.germanName})</span>` : ''}
+                        ${member.spouse ? `<span class="spouse">Vợ/Chồng: ${member.spouse}</span>` : ''}
+                     </a>`;
+
+            // Nếu có con, tạo nhánh con (ul)
+            if (member.children && member.children.length > 0) {
+                html += `<ul>`;
+                member.children.forEach(child => {
+                    html += renderTree(child);
+                });
+                html += `</ul>`;
+            }
+
+            html += `</li>`;
+            return html;
+        }
+
+        // --- HÀM FLATTEN DỮ LIỆU ---
+        // Duyệt cây để tạo danh sách phẳng
+        function flattenData(member, list = []) {
+            list.push(member);
+            if (member.children) {
+                member.children.forEach(child => flattenData(child, list));
+            }
+            return list;
+        }
+
+        // --- HÀM LẤY NĂM SINH ĐỂ SẮP XẾP ---
+        function getBirthYear(dobString) {
+            if (!dobString) return 9999;
+            // Tìm 4 chữ số liên tiếp (năm)
+            const match = dobString.match(/(\d{4})/);
+            return match ? parseInt(match[0]) : 9999;
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Render Tree
+            const rootHtml = renderTree(treeData[0]);
+            document.getElementById('family-tree-root').innerHTML = rootHtml;
+
+            // 2. Render Timeline (Đã sắp xếp theo thời gian)
+            let flatList = flattenData(treeData[0]);
+            
+            // SẮP XẾP LẠI THEO NĂM SINH
+            flatList.sort((a, b) => getBirthYear(a.dob) - getBirthYear(b.dob));
+
+            const timelineContainer = document.getElementById('timeline-container');
+            
+            flatList.forEach((member, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item mb-8 w-1/2 relative flex flex-col';
+                item.id = `detail-${member.id}`; // Anchor link
+
+                // Xử lý hiển thị ngày sinh/mất
+                let dateDisplay = member.dob;
+
+                const content = `
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#8a1c1c] hover:shadow-xl transition-shadow duration-300 relative">
+                        <div class="absolute top-0 right-0 bg-[#f5f0e6] px-2 py-1 text-xs font-bold text-[#b48a48] rounded-bl-lg">
+                            ${member.role || `Thế hệ thứ ${member.gen}`}
+                        </div>
+                        <h3 class="text-xl font-bold text-[#8a1c1c] mb-1">${member.name}</h3>
+                        ${member.spouse ? `<p class="text-sm text-gray-500 italic mb-2">Vợ/Chồng: ${member.spouse}</p>` : ''}
+                        
+                        <div class="flex flex-wrap items-center text-sm text-gray-600 mb-4 border-b border-gray-100 pb-2 gap-y-2">
+                            <span class="mr-4">📅 ${dateDisplay}</span>
+                            ${member.germanName ? `<span class="mr-4">🌍 Tên Đức: ${member.germanName}</span>` : ''}
+                        </div>
+
+                        <p class="text-gray-700 leading-relaxed font-light text-sm sm:text-base">
+                            ${member.details}
+                        </p>
+                    </div>
+                `;
+                
+                item.innerHTML = content;
+                timelineContainer.appendChild(item);
+            });
+        });
+
+        // Smooth scroll helper
+        function scrollToDetail(id) {
+            const el = document.getElementById(`detail-${id}`);
+            if(el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // Highlight effect
+                const card = el.querySelector('.bg-white');
+                const originalBg = card.style.backgroundColor;
+                card.style.backgroundColor = '#fff8e1';
+                card.style.transform = 'scale(1.02)';
+                card.style.transition = 'all 0.5s';
+                
+                setTimeout(() => {
+                    card.style.backgroundColor = originalBg;
+                    card.style.transform = 'scale(1)';
+                }, 2000);
+            }
+        }
+
+    </script>
+</body>
+</html>
